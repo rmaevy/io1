@@ -17,7 +17,7 @@
         @keyframes textSlideFade { 0% { opacity: 0; transform: translateX(-20px); } 100% { opacity: 1; transform: translateX(0); } }
         @keyframes lineExpand { 0% { width: 0; opacity: 0; } 1% { opacity: 1; } 100% { width: 100%; opacity: 1; } }
 
-        html, body { margin: 0; padding: 0; height: 100%; background-color: var(--black); overflow-x: hidden; }
+        html, body { margin: 0; padding: 0; height: 100%; background-color: var(--black); overflow-x: hidden; scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; display: flex; flex-direction: column; }
 
         header { height: 130px; display: flex; align-items: center; justify-content: center; background-color: var(--black); z-index: 100; animation: headerSlideUp 1s cubic-bezier(0.85, 0, 0.15, 1) forwards; gap: 20px; flex-shrink: 0; }
@@ -32,13 +32,12 @@
         .dot { display: inline-block; width: 0.15em; height: 0.15em; background-color: var(--black); margin-left: 0.05em; vertical-align: baseline; }
         .hero span.highlight { color: var(--red); }
         .hero span.highlight .dot { background-color: var(--red); }
-        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; color: var(--dim-gray); line-height: 1.8; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; color: var(--dim-gray); line-height: 1.8; }
 
-        .cta-container { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .cta-button { background-color: var(--black); color: var(--white); padding: 16px 36px; text-decoration: none; font-weight: 700; border-radius: 4px; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .cta-button { background-color: var(--black); color: var(--white); padding: 14px 36px; text-decoration: none; font-weight: 700; border-radius: 4px; transition: all 0.2s ease; border: none; cursor: pointer; }
         .cta-button:hover { background-color: var(--red) !important; transform: translateY(-2px); }
 
-        .features { padding: 40px 5%; background-color: var(--gray); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; align-items: flex-start; }
+        .features { padding: 40px 5%; background-color: var(--gray); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; align-items: flex-start; flex: 1; }
         .feature-card { background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--black); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); text-align: center; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; }
         .feature-card:hover { border-top-color: var(--red); transform: translateY(-5px); }
         .feature-card h3 { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.5px; color: var(--black); margin: 0 0 15px 0; transition: color 0.3s ease; }
@@ -54,6 +53,50 @@
         .feature-list { list-style: none; padding: 0; margin: 0; }
         .feature-list li { position: relative; padding-left: 25px; margin-bottom: 8px; color: var(--dim-gray); font-size: 0.9rem; }
         .feature-list li::before { content: "✓"; position: absolute; left: 0; color: var(--red); font-weight: 900; }
+
+        /* Contact Form inside card */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 5px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e5e5e5;
+            border-radius: 4px;
+            background-color: var(--gray);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+            outline: none;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--red);
+            background-color: var(--white);
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .contact-form button {
+            width: 100%;
+            font-size: 0.95rem;
+        }
+        .contact-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        #form-status {
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin: 4px 0 0 0;
+        }
 
         footer { height: 75px; min-height: 75px; background-color: var(--black); display: flex; align-items: center; justify-content: center; color: var(--white); font-family: 'Roboto Mono', monospace; font-size: 0.85rem; position: relative; animation: footerSlideDown 1s cubic-bezier(0.85, 0, 0.15, 1) forwards; flex-shrink: 0; }
         .footer-sep { color: var(--red) !important; margin: 0 12px; font-weight: bold; display: inline !important; visibility: visible !important; opacity: 1 !important; }
@@ -80,51 +123,52 @@
                 </span>
             </h1>
             <p>Vi är det lilla IT-bolaget med låga omkostnader och hög expertis.<br>Hos oss betalar du för resultat.</p>
-            <div class="cta-container">
-                <a href="mailto:hi@io1.se" class="cta-button">Kontakta oss</a>
-            </div>
         </section>
 
         <section class="features">
             <div class="feature-card">
-                <h3>Låga kostnader</h3>
+                <h3>Helhetsansvar för IT</h3>
                 <img src="1.jpg" class="feature-img">
                 <div class="card-details">
-                    <p>Inga flashiga kontor eller dyra säljare. Vi håller kostnaderna nere så att du får mer för pengarna.</p>
+                    <p>Vi tar hand om hela din IT-miljö från första inköpet till den dag utrustningen ska avvecklas – inklusive vardagen däremellan.</p>
                     <ul class="feature-list">
-                        <li>Ingen onödig overhead</li>
-                        <li>Direkt fakturering</li>
-                        <li>Digitala processer</li>
-                        <li>Värdebaserad prissättning</li>
-                        <li>Transparent kontroll</li>
+                        <li>Löpande IT-support (onsite i Stockholm & globalt remote)</li>
+                        <li>Onboarding & offboarding utan krångel</li>
+                        <li>Workstations, servrar & fysiska kontorsmiljöer</li>
+                        <li>Licens- och hårdvaruhantering</li>
+                        <li>Återanvändning, avveckling & EOL</li>
                     </ul>
                 </div>
             </div>
             <div class="feature-card">
-                <h3>Direktkontakt</h3>
+                <h3>Kontakta oss</h3>
                 <img src="2.jpg" class="feature-img">
                 <div class="card-details">
-                    <p>Skippa projektledare och mellanhänder. Du pratar direkt med experten som löser dina problem.</p>
-                    <ul class="feature-list">
-                        <li>Snabb respons</li>
-                        <li>Teknisk rådgivning</li>
-                        <li>Inga mellanhänder</li>
-                        <li>Dedikerad kontakt</li>
-                        <li>Flexibel support</li>
-                    </ul>
+                    <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="5bc962ce-a27a-47da-8ae5-4637bda3177d">
+                        <input type="hidden" name="subject" value="Nytt meddelande från io1.se">
+                        <input type="checkbox" name="botcheck" style="display: none;">
+
+                        <input type="text" name="name" placeholder="Namn" required>
+                        <input type="email" name="email" placeholder="E-post" required>
+                        <textarea name="message" placeholder="Vad kan vi hjälpa dig med?" required></textarea>
+
+                        <button type="submit" class="cta-button" id="submit-btn">Skicka</button>
+                        <p id="form-status"></p>
+                    </form>
                 </div>
             </div>
             <div class="feature-card">
-                <h3>Smidiga lösningar</h3>
+                <h3>Flexibla IT-lösningar</h3>
                 <img src="3.jpg" class="feature-img">
                 <div class="card-details">
-                    <p>Vi levererar tjänster, hårdvara och effektiva lösningar som fungerar direkt i din vardag.</p>
+                    <p>Med över 10 års erfarenhet av att leda IT-avdelningar i krävande spelstudios vet vi hur man bygger stabilt, men också hur man skalar ner smart när tiderna kräver det.</p>
                     <ul class="feature-list">
-                        <li>Plug-and-play-tänk</li>
-                        <li>Hårdvara efter behov</li>
-                        <li>Moderna molntjänster</li>
-                        <li>Säkerhet som standard</li>
-                        <li>Framtidssäkrad teknik</li>
+                        <li>Erfarenhet av tunga miljöer & colocation</li>
+                        <li>Kapning av onödiga licens- & hårdvarukostnader</li>
+                        <li>Återanvändning av befintlig hårdvara</li>
+                        <li>Smidig uppskalning och nedskalning</li>
+                        <li>Praktisk och rak teknisk rådgivning</li>
                     </ul>
                 </div>
             </div>
@@ -142,6 +186,46 @@
                 if (!isActive) {
                     this.classList.add('active');
                 }
+            });
+        });
+
+        const form = document.getElementById('contact-form');
+        const statusText = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Hindra att kortet stängs när man klickar i formuläret
+        form.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Skickar...';
+            statusText.textContent = '';
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: new FormData(form)
+            })
+            .then(async (response) => {
+                const json = await response.json();
+                if (response.status === 200) {
+                    statusText.style.color = '#1a7f37';
+                    statusText.textContent = 'Tack! Ditt meddelande har skickats.';
+                    form.reset();
+                } else {
+                    statusText.style.color = '#e61921';
+                    statusText.textContent = json.message || 'Något gick fel. Försök igen.';
+                }
+            })
+            .catch(() => {
+                statusText.style.color = '#e61921';
+                statusText.textContent = 'Något gick fel. Maila oss direkt på hi@io1.se.';
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Skicka';
             });
         });
     </script>
